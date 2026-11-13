@@ -18,6 +18,7 @@ DEFAULTS = {
     "allow": ["127.0.0.0/8", "::1/128", "192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12", "100.64.0.0/10"],
     "origins": [],                # extra web pages (origins) allowed to use the button, e.g. "https://myapp.example"
     "transcribe_url": "",         # speech to text: an AI Hub /api/dictate address (Whisper). Blank hides the 🎤
+    "transcribe_key_file": "",    # file with AI Hub's machine key (sent as X-Hub-Key), e.g. ~/.config/aihub/hub.key
     "engine": "auto",             # what "Auto" means: the first engine in auto_order that is on
     "auto_order": ["strata", "ollama"],
     "engines": {

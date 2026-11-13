@@ -80,7 +80,15 @@ def transcribe(audio, ctype):
         raise ValueError("Speech to text isn't set up (transcribe_url in the config)")
     if not audio:
         raise ValueError("No sound was recorded")
-    req = urllib.request.Request(url, audio, {"Content-Type": ctype or "application/octet-stream"})
+    headers = {"Content-Type": ctype or "application/octet-stream"}
+    key_file = CFG.get("transcribe_key_file")
+    if key_file:   # AI Hub with a login: its machine key goes in X-Hub-Key
+        try:
+            with open(os.path.expanduser(key_file)) as f:
+                headers["X-Hub-Key"] = f.read().strip()
+        except OSError:
+            pass
+    req = urllib.request.Request(url, audio, headers)
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             out = json.load(r)
